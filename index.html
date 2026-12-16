@@ -45,9 +45,12 @@
         <canvas id="world-canvas"></canvas>
         <div id="world-glow"></div>
         <div id="world-vignette"></div>
-        <div id="world-tooltip" class="world-tooltip" role="status"></div>
         <div id="world-labels"></div>
       </div>
+
+      <!-- Kept outside #world-shell so its z-index is not trapped in the
+           canvas stacking context: hover tips must float above the hub HUD. -->
+      <div id="world-tooltip" class="world-tooltip" role="status"></div>
 
       <canvas id="cursor-sparkles" aria-hidden="true"></canvas>
       <div id="fx-layer" aria-hidden="true"></div>

@@ -183,7 +183,8 @@ p {
   position: fixed;
   left: 0;
   top: 0;
-  z-index: 12;
+  /* Above the hub chrome (dock 22), below the game layer (40). */
+  z-index: 30;
   min-width: 150px;
   padding: 10px 14px 11px;
   border: 1px solid rgba(255, 255, 255, 0.72);
@@ -302,6 +303,8 @@ p {
 }
 
 .landing-top {
+  position: relative;
+  z-index: 3;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -680,6 +683,8 @@ p {
 }
 
 .landing-bottom {
+  position: relative;
+  z-index: 3;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -742,6 +747,11 @@ p {
 /* ---------------- Hub & HUD ---------------- */
 
 .hub {
+  /* Measured at runtime by syncHubMetrics() in main.js. The fallbacks match
+     the default desktop layout so the first paint is already safe. */
+  --hub-hud-bottom: 94px;
+  --hub-dock-h: 109px;
+  --hub-dock-bottom: 22px;
   position: absolute;
   inset: 0;
   z-index: 15;
@@ -761,6 +771,8 @@ p {
 }
 
 .hud {
+  position: relative;
+  z-index: 3;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -906,7 +918,7 @@ p {
 .hub-intro {
   position: absolute;
   left: clamp(20px, 5vw, 74px);
-  top: 15.5%;
+  top: max(15.5%, calc(var(--hub-hud-bottom) + 18px));
   z-index: 2;
   color: #fffaf0;
   text-shadow: 0 3px 18px rgba(63, 35, 89, 0.32);
@@ -953,7 +965,7 @@ p {
 .mascot-bubble {
   position: absolute;
   left: clamp(20px, 5vw, 74px);
-  bottom: clamp(128px, 16vh, 164px);
+  bottom: max(clamp(128px, 16vh, 164px), calc(var(--hub-dock-bottom) + var(--hub-dock-h) + 14px));
   z-index: 18;
   display: flex;
   align-items: flex-start;
@@ -1160,7 +1172,7 @@ p {
 .hub-footer {
   position: absolute;
   right: clamp(20px, 3.5vw, 46px);
-  bottom: clamp(118px, 14vh, 154px);
+  bottom: max(clamp(118px, 14vh, 154px), calc(var(--hub-dock-bottom) + var(--hub-dock-h) + 10px));
   z-index: 2;
   display: flex;
   align-items: center;
@@ -2214,7 +2226,7 @@ p {
   }
 
   .hub-intro {
-    top: 11%;
+    top: max(11%, calc(var(--hub-hud-bottom) + 12px));
     left: 18px;
   }
 
@@ -2234,7 +2246,7 @@ p {
 
   .mascot-bubble {
     left: 14px;
-    bottom: calc(150px + env(safe-area-inset-bottom));
+    bottom: max(150px, calc(var(--hub-dock-bottom) + var(--hub-dock-h) + 14px));
     max-width: min(265px, calc(100vw - 40px));
     padding: 10px 11px 10px 9px;
     border-radius: 19px 19px 19px 5px;
@@ -2403,7 +2415,7 @@ p {
   }
 
   .hub-intro {
-    top: 11%;
+    top: max(11%, calc(var(--hub-hud-bottom) + 12px));
   }
 
   .hub-intro p {
@@ -2411,7 +2423,7 @@ p {
   }
 
   .mascot-bubble {
-    bottom: 100px;
+    bottom: max(100px, calc(var(--hub-dock-bottom) + var(--hub-dock-h) + 12px));
   }
 
   .game-dock {

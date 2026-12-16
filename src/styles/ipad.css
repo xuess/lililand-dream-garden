@@ -132,7 +132,10 @@ html.device-ipad #fullscreen-toggle {
 /* Split View / Slide Over (narrow iPad window): the compact 3×2 dock is used.
    Lift the speech bubble clear of its two rows. */
 html.device-ipad .mascot-bubble {
-  bottom: calc(176px + env(safe-area-inset-bottom));
+  bottom: max(
+    calc(176px + env(safe-area-inset-bottom)),
+    calc(var(--hub-dock-bottom, 10px) + var(--hub-dock-h, 157px) + 12px)
+  );
 }
 
 /* iPadOS Safari ignores user-scalable=no for pinch zoom; keep the game layer
@@ -434,7 +437,10 @@ html.device-ipad .magic-button:active {
 
   html.device-ipad .mascot-bubble {
     left: calc(clamp(18px, 3.6vw, 48px) + env(safe-area-inset-left));
-    bottom: calc(10px + var(--ipad-dock-h) + 18px + env(safe-area-inset-bottom));
+    bottom: max(
+      calc(10px + var(--ipad-dock-h) + 18px + env(safe-area-inset-bottom)),
+      calc(var(--hub-dock-bottom, 10px) + var(--hub-dock-h, 106px) + 16px)
+    );
     max-width: 330px;
     gap: 11px;
     padding: 13px 15px 13px 12px;

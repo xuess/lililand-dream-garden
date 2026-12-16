@@ -90,6 +90,7 @@ function init() {
   guardIPadGestures();
   lockRootContainers();
   renderDock();
+  observeHubMetrics();
   syncProgressUI(false);
   refreshSoundUI();
   bindGlobalEvents();
@@ -266,6 +267,42 @@ function renderDock() {
   });
 }
 
+// The dock and HUD change height with the breakpoint (one row on desktop, two
+// on phones, safe areas on iPad). Measure them instead of hard-coding offsets,
+// so the speech bubble and footer always sit above the glass dock rather than
+// being clipped by a higher stacking layer.
+function syncHubMetrics() {
+  if (!dom.hub || !dom.gameDock) return;
+  const hubRect = dom.hub.getBoundingClientRect();
+  const dockRect = dom.gameDock.getBoundingClientRect();
+  if (dockRect.height > 0) {
+    dom.hub.style.setProperty("--hub-dock-h", `${Math.ceil(dockRect.height)}px`);
+    dom.hub.style.setProperty(
+      "--hub-dock-bottom",
+      `${Math.ceil(Math.max(0, hubRect.bottom - dockRect.bottom))}px`,
+    );
+  }
+  const hud = dom.hub.querySelector(".hud");
+  const hudRect = hud?.getBoundingClientRect();
+  if (hudRect?.height > 0) {
+    dom.hub.style.setProperty("--hub-hud-bottom", `${Math.ceil(hudRect.bottom - hubRect.top)}px`);
+  }
+}
+
+function observeHubMetrics() {
+  syncHubMetrics();
+  if (typeof ResizeObserver !== "undefined") {
+    const observer = new ResizeObserver(() => syncHubMetrics());
+    observer.observe(dom.gameDock);
+    const hud = dom.hub.querySelector(".hud");
+    if (hud) observer.observe(hud);
+  }
+  window.addEventListener("resize", syncHubMetrics);
+  window.addEventListener("orientationchange", syncHubMetrics);
+  // Web fonts can settle after the first layout and change the dock height.
+  document.fonts?.ready?.then(() => syncHubMetrics());
+}
+
 function syncProgressUI(animate = false) {
   const total = progress.totalStars();
   if (dom.starCount) dom.starCount.textContent = String(total);
@@ -436,7 +473,10 @@ function enterPark() {
   }, 900);
   dom.hub.classList.remove("is-hidden");
   dom.hub.setAttribute("aria-hidden", "false");
-  requestAnimationFrame(() => dom.hub.classList.add("is-ready"));
+  requestAnimationFrame(() => {
+    syncHubMetrics();
+    dom.hub.classList.add("is-ready");
+  });
   announce("欢迎来到莉莉兰。六个小游戏已经准备好，点一点就能开始玩。");
   world?.enter();
   world?.setWishTreeLit(progress.isWishTreeLit());

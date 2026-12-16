@@ -65,9 +65,34 @@ for (const layout of layouts) {
 
   await act(page.locator("#start-btn"));
   await page.waitForFunction(() => document.querySelector("#hub")?.classList.contains("is-ready"));
-  await page.waitForTimeout(900);
+  // Let the dock/bubble entrance animations settle before measuring layers.
+  await page.waitForTimeout(1800);
   await checkBox("#game-dock", "hub");
   await checkBox("#star-jar", "hub");
+  const hubLayerIssues = await page.evaluate(() => {
+    const box = (selector) => {
+      const el = document.querySelector(selector);
+      if (!el) return null;
+      const style = getComputedStyle(el);
+      if (style.display === "none" || style.visibility === "hidden" || Number(style.opacity) === 0) return null;
+      const r = el.getBoundingClientRect();
+      if (!r.width || !r.height) return null;
+      return { left: r.left, top: r.top, right: r.right, bottom: r.bottom };
+    };
+    const overlap = (a, b) =>
+      a && b && a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5;
+    const bubble = box("#mascot-bubble");
+    const dock = box("#game-dock");
+    const footer = box(".hub-footer");
+    const intro = box(".hub-intro");
+    const hud = box(".hud");
+    const issues = [];
+    if (overlap(bubble, dock)) issues.push("mascot bubble overlaps game dock");
+    if (overlap(footer, dock)) issues.push("hub footer overlaps game dock");
+    if (overlap(intro, hud)) issues.push("hub intro overlaps HUD");
+    return issues;
+  });
+  issues.push(...hubLayerIssues);
   const hubOverflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
   if (hubOverflow) issues.push("hub horizontal overflow");
 
