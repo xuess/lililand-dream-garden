@@ -1,0 +1,265 @@
+{
+  "version": 1,
+  "provider": "xiaomi-mimo",
+  "model": "mimo-v2.5-tts",
+  "clips": {
+    "voice_on": {
+      "file": "voice/voice_on.mp3",
+      "voice": "冰糖",
+      "text": "语音旁白打开啦，我会陪你一起玩。",
+      "textHash": "c4b65932c33722f835b6b957ce8afd26fb9781ec73b7dd4f67d2ffde1bc7c398",
+      "bytes": 35448,
+      "generatedAt": "2026-12-16T01:19:54.168Z"
+    },
+    "welcome_back": {
+      "file": "voice/welcome_back.mp3",
+      "voice": "冰糖",
+      "text": "欢迎回来！今天想玩什么呀？",
+      "textHash": "d2b8486efce6b3748dedbd0210abb75d86d9b6e8feb86753481f5d23806ea888",
+      "bytes": 24888,
+      "generatedAt": "2026-12-16T01:20:04.150Z"
+    },
+    "star_jar_full": {
+      "file": "voice/star_jar_full.mp3",
+      "voice": "冰糖",
+      "text": "哇，十八颗星星都集齐啦！许愿树已经被你点亮了！",
+      "textHash": "03422dc6c31806461afd4848897e6613426514fb25e845bd1de5d95c9fcf5cfb",
+      "bytes": 43416,
+      "generatedAt": "2026-12-16T01:20:04.242Z"
+    },
+    "home": {
+      "file": "voice/home.mp3",
+      "voice": "冰糖",
+      "text": "欢迎回来！今天也一起玩吧。",
+      "textHash": "c1158963822164ccd84d8eff51f3ac155282b6b94abee545c5b5dee7aa58cc9c",
+      "bytes": 26328,
+      "generatedAt": "2026-12-16T01:20:05.568Z"
+    },
+    "welcome": {
+      "file": "voice/welcome.mp3",
+      "voice": "冰糖",
+      "text": "欢迎来到莉莉兰的梦幻乐园！我是闪闪，点一点下面的游戏小屋，或者花园里的虫虫朋友，我们一起玩吧！",
+      "textHash": "7ae185ca0df4cc84d0aabc79bff91c27f354ef3f7aa0858480cee70365f898ff",
+      "bytes": 80640,
+      "generatedAt": "2026-12-16T01:20:06.324Z"
+    },
+    "tree_lit": {
+      "file": "voice/tree_lit.mp3",
+      "voice": "冰糖",
+      "text": "许愿树上的星星都亮起来啦，谢谢你把莉莉兰变得这么美！",
+      "textHash": "8a2d24dba0d4dc22f42ab766b71cf997c085d2a8dff49494e48e33653bf4b993",
+      "bytes": 52488,
+      "generatedAt": "2026-12-16T01:20:06.389Z"
+    },
+    "star_jar": {
+      "file": "voice/star_jar.mp3",
+      "voice": "冰糖",
+      "text": "这里是星星罐。每一次玩耍，都会留下闪亮的小星星。收集十八颗星星，就能点亮莉莉兰的许愿树！",
+      "textHash": "fe3564f186ed81fa230ce064efaf79fcdf988edab8f1f0bc0855a3c9ee8c03c1",
+      "bytes": 97392,
+      "generatedAt": "2026-12-16T01:20:06.517Z"
+    },
+    "mascot_1": {
+      "file": "voice/mascot_1.mp3",
+      "voice": "冰糖",
+      "text": "欢迎来到莉莉兰！每一颗星星都藏着一个快乐的小秘密。",
+      "textHash": "b554d90668c1f3e0df0c16dd399db3d8c2f7b1f72e6f3a3ccfe2f4f2b21660ba",
+      "bytes": 57192,
+      "generatedAt": "2026-12-16T01:20:08.533Z"
+    },
+    "tree_hint": {
+      "file": "voice/tree_hint.mp3",
+      "voice": "冰糖",
+      "text": "每玩一次小游戏，许愿树就会多亮一点点。",
+      "textHash": "3ff72dd2992fb50f61fc35face18712ae807f27e21c27123eb3a6a0d34232335",
+      "bytes": 39264,
+      "generatedAt": "2026-12-16T01:20:08.685Z"
+    },
+    "help": {
+      "file": "voice/help.mp3",
+      "voice": "冰糖",
+      "text": "莉莉兰的魔法很简单，看见喜欢的东西，就点一点。点游戏小屋，或者花园里的朋友，就能开始玩。每个小游戏最多得到三颗星星，一共十八颗，收集起来就能点亮许愿树。没有失败，只有再来一次。",
+      "textHash": "2b654032500ba399d18ebd0850cd4a8c1d8e38abd37a45d714cdc82a2e1ac039",
+      "bytes": 167664,
+      "generatedAt": "2026-12-16T01:20:08.687Z"
+    },
+    "mascot_4": {
+      "file": "voice/mascot_4.mp3",
+      "voice": "冰糖",
+      "text": "你听见了吗？花朵们在唱摇篮曲。",
+      "textHash": "85390e9c26343faa2c78f531e3ba5b9777b1aab22feb165c976f781be4761aaa",
+      "bytes": 35232,
+      "generatedAt": "2026-12-16T01:20:08.765Z"
+    },
+    "mascot_5": {
+      "file": "voice/mascot_5.mp3",
+      "voice": "冰糖",
+      "text": "今天也要开开心心地玩哦！",
+      "textHash": "6ba14958a15788fc835644e11cac5d3fae9440c84b1330a450595151ba902ad9",
+      "bytes": 24216,
+      "generatedAt": "2026-12-16T01:20:10.308Z"
+    },
+    "friend_bee_1": {
+      "file": "voice/friend_bee_1.mp3",
+      "voice": "苏打",
+      "text": "嗡嗡嗡～花儿今天好香呀！",
+      "textHash": "538a197071ea66718df82fe0ae99e503674c5d8f593a93cee0cfc9585cea5847",
+      "bytes": 26832,
+      "generatedAt": "2026-12-16T01:20:10.633Z"
+    },
+    "mascot_3": {
+      "file": "voice/mascot_3.mp3",
+      "voice": "冰糖",
+      "text": "别怕拼错，再来一次就好啦。",
+      "textHash": "488bf0399bfa37ea730ba37a84264ac35807f83964ca66d7e850adf5c7308823",
+      "bytes": 23760,
+      "generatedAt": "2026-12-16T01:20:10.760Z"
+    },
+    "friend_ladybug_1": {
+      "file": "voice/friend_ladybug_1.mp3",
+      "voice": "茉莉",
+      "text": "我发现一片超级软的叶子！",
+      "textHash": "cadf0fdaa9b7aa801a8f7775dcf16eb2c71d6766b4ac7c20d221711590263fad",
+      "bytes": 27048,
+      "generatedAt": "2026-12-16T01:20:11.118Z"
+    },
+    "mascot_2": {
+      "file": "voice/mascot_2.mp3",
+      "voice": "冰糖",
+      "text": "玩小游戏可以收集星星，点亮我们的许愿树！",
+      "textHash": "0327be23b6a26d610ef76a6130103a055bb46e665a53e2f8e8b687ebb3bdcb49",
+      "bytes": 41616,
+      "generatedAt": "2026-12-16T01:20:11.216Z"
+    },
+    "friend_bee_2": {
+      "file": "voice/friend_bee_2.mp3",
+      "voice": "苏打",
+      "text": "要不要一起去采花蜜？",
+      "textHash": "c79634e544b4d4c139f8ede8dffb3c8b11868a05a2413540b8914b8adfe4ddf9",
+      "bytes": 21168,
+      "generatedAt": "2026-12-16T01:20:11.692Z"
+    },
+    "friend_butterfly_1": {
+      "file": "voice/friend_butterfly_1.mp3",
+      "voice": "茉莉",
+      "text": "我的翅膀像不像小彩虹？",
+      "textHash": "177ab1d3bf92a90cd77117379156289f3d0fd63e7eaf0892d3fd1c3c8f16f3ae",
+      "bytes": 23160,
+      "generatedAt": "2026-12-16T01:20:11.897Z"
+    },
+    "friend_butterfly_2": {
+      "file": "voice/friend_butterfly_2.mp3",
+      "voice": "茉莉",
+      "text": "飞起来的时候，风是甜的！",
+      "textHash": "aba6ccdc438c0bc10d656e83e4d05eded73df3c6852d8b0c4df4fb7de069e86f",
+      "bytes": 27000,
+      "generatedAt": "2026-12-16T01:20:12.717Z"
+    },
+    "friend_snail_2": {
+      "file": "voice/friend_snail_2.mp3",
+      "voice": "白桦",
+      "text": "我的小房子今天也很闪亮。",
+      "textHash": "45743edeb73c2ec755b0503ed5f889a37688817b9c6fb69e1f41da01f9fc6ab2",
+      "bytes": 26760,
+      "generatedAt": "2026-12-16T01:20:12.721Z"
+    },
+    "friend_snail_1": {
+      "file": "voice/friend_snail_1.mp3",
+      "voice": "白桦",
+      "text": "别着急，慢慢走也会到达哦。",
+      "textHash": "eb9360450a2d6903c9b09c0521714783da6ae356baa3234312bbf71f3c22bea2",
+      "bytes": 32640,
+      "generatedAt": "2026-12-16T01:20:12.891Z"
+    },
+    "game_rhythm": {
+      "file": "voice/game_rhythm.mp3",
+      "voice": "冰糖",
+      "text": "星光音乐会开始啦！音符落到最下面的光圈时，点一下同色的小鼓。准备好了，就点开始演奏吧！",
+      "textHash": "953cd33396f7d3755985f7adda9c5fd44015b3fbdf4289ee12d630cd7e5453e8",
+      "bytes": 88560,
+      "generatedAt": "2026-12-16T01:20:15.802Z"
+    },
+    "game_draw": {
+      "file": "voice/game_draw.mp3",
+      "voice": "冰糖",
+      "text": "彩虹涂鸦坊！选一支喜欢的笔，在纸上随便画。画错了也没关系，画好了就把它挂起来吧！",
+      "textHash": "eb70e59b9b1a618cbe2e4a476a9e263088f9d3f0fcbd61065cc668524294e0aa",
+      "bytes": 85416,
+      "generatedAt": "2026-12-16T01:20:16.275Z"
+    },
+    "game_seek": {
+      "file": "voice/game_seek.mp3",
+      "voice": "冰糖",
+      "text": "萤光森林寻宝！点一点或者拖动手指，让手电筒的光照到藏起来的朋友，找齐六位虫虫朋友吧！",
+      "textHash": "55d88ca28e015d14f29d969263ed1048e5b904d0ef24433f912db309c4919d54",
+      "bytes": 83904,
+      "generatedAt": "2026-12-16T01:20:16.646Z"
+    },
+    "game_bounce": {
+      "file": "voice/game_bounce.mp3",
+      "voice": "冰糖",
+      "text": "露珠弹弹乐！按住露珠往下拉，松手弹出去。也可以轻轻点一下露珠，闪闪会帮你自动瞄准。",
+      "textHash": "aed993ba5766d33dfd4d24607549b16b2f6406cd3797fec96476c6bab8f72435",
+      "bytes": 89016,
+      "generatedAt": "2026-12-16T01:20:17.312Z"
+    },
+    "game_puzzle": {
+      "file": "voice/game_puzzle.mp3",
+      "voice": "冰糖",
+      "text": "彩虹果冻拼图！点一块拼图，再点另一块，它们就会交换位置。看看原图对照一下，慢慢来，不着急。",
+      "textHash": "156882eaf5c9f9723e88119c3c7780b6bf45482b256c72ac187bca4cd0f4b593",
+      "bytes": 80040,
+      "generatedAt": "2026-12-16T01:20:17.857Z"
+    },
+    "result_2": {
+      "file": "voice/result_2.mp3",
+      "voice": "冰糖",
+      "text": "真不错，获得两颗小星星！",
+      "textHash": "96807469081d3f79e03e77ac8309f3f1ea59798acb04fb4e9e7b67f7d8bd7b10",
+      "bytes": 26088,
+      "generatedAt": "2026-12-16T01:20:18.117Z"
+    },
+    "result_3": {
+      "file": "voice/result_3.mp3",
+      "voice": "冰糖",
+      "text": "太棒啦！获得三颗小星星！",
+      "textHash": "3c40d026794352edd3fbac9a61f6573a106399d1ee656b00b182e02e80491906",
+      "bytes": 26040,
+      "generatedAt": "2026-12-16T01:20:18.249Z"
+    },
+    "result_1": {
+      "file": "voice/result_1.mp3",
+      "voice": "冰糖",
+      "text": "完成啦，获得一颗小星星！每一次尝试都很棒！",
+      "textHash": "1dc24f6378c87e7430f58afb21f25f045789892197de73e74d5152e5743b3cf2",
+      "bytes": 45024,
+      "generatedAt": "2026-12-16T01:20:19.779Z"
+    },
+    "result_0": {
+      "file": "voice/result_0.mp3",
+      "voice": "冰糖",
+      "text": "完成啦！每一次尝试都很棒，再来玩一次吧！",
+      "textHash": "f437456a89097a9d03acb5309323321837f7abd2cf2439100fa11a6f8c13518a",
+      "bytes": 33408,
+      "generatedAt": "2026-12-16T01:20:20.731Z"
+    },
+    "game_build": {
+      "file": "voice/game_build.mp3",
+      "voice": "冰糖",
+      "text": "虫虫小花园！先选一个喜欢的宝贝，再点一点草地，就能把它种下来。盖一座自己的梦幻花园吧！",
+      "textHash": "cd80e84c64d01d03634781df4f7ce4cb90e5e00dfa81e885b631fc176fa774d1",
+      "bytes": 80016,
+      "generatedAt": "2026-12-16T01:20:26.637Z"
+    },
+    "friend_ladybug_2": {
+      "file": "voice/friend_ladybug_2.mp3",
+      "voice": "茉莉",
+      "text": "数一数我背上有几颗小星星？",
+      "textHash": "90a6cf058e1efe7fb6185247ed1e42838eb41fcac6c246fce45f1c5aba516e51",
+      "bytes": 28080,
+      "generatedAt": "2026-12-16T01:20:36.727Z"
+    }
+  },
+  "updatedAt": "2026-12-16T01:20:36.728Z",
+  "generatedAt": "2026-12-16T01:20:36.728Z"
+}

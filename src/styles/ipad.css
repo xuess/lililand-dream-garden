@@ -1,0 +1,2073 @@
+/* ==========================================================================
+   iPad experience layer
+   --------------------------------------------------------------------------
+   Loaded after base.css and games.css. Everything here is scoped to
+   html.device-ipad (set before first paint in index.html).
+
+   1. GPU-friendly glass: live backdrop blur is removed over the WebGL scene
+      and inside games, replaced with slightly more opaque surfaces.
+   2. Touch-first controls: 44-58px hit targets, no sticky hover transforms,
+      safe-area aware layout in both orientations.
+   3. Readable type and roomier game docks for iPad portrait & landscape.
+   ========================================================================== */
+
+html.device-ipad {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  --ipad-dock-h: 104px;
+  --ipad-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+html.device-ipad body {
+  touch-action: manipulation;
+  overscroll-behavior: none;
+  -webkit-touch-callout: none;
+}
+
+html.device-ipad #app {
+  height: 100dvh;
+}
+
+html.device-ipad button,
+html.device-ipad .dock-game,
+html.device-ipad .puzzle-tile {
+  touch-action: manipulation;
+  -webkit-touch-callout: none;
+}
+
+/* --------------------------------------------------------------------------
+   1. Cheaper compositing on iPad
+   -------------------------------------------------------------------------- */
+
+/* A live blur over an animating WebGL canvas forces the compositor to
+   re-sample the whole scene every frame. Use solid-ish glass instead. */
+html.device-ipad .hub *,
+html.device-ipad .world-tooltip,
+html.device-ipad .landing *,
+html.device-ipad .game-layer *,
+html.device-ipad .modal-root,
+html.device-ipad .modal-root *,
+html.device-ipad .toast,
+html.device-ipad .landing-orbit {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+html.device-ipad #app::after {
+  display: none;
+}
+
+html.device-ipad #world-glow {
+  mix-blend-mode: normal;
+  opacity: 0.52;
+}
+
+html.device-ipad .game-sky::before {
+  filter: none;
+}
+
+html.device-ipad .game-sky::after {
+  animation: none;
+}
+
+html.device-ipad .game-stage {
+  background: rgba(255, 250, 242, 0.58);
+}
+
+html.device-ipad .game-dock {
+  background: linear-gradient(135deg, rgba(255, 250, 242, 0.95), rgba(255, 247, 235, 0.9));
+}
+
+html.device-ipad .star-jar {
+  background: rgba(255, 250, 242, 0.95);
+}
+
+html.device-ipad .brand-button {
+  background: rgba(61, 40, 97, 0.42);
+}
+
+html.device-ipad .hud .icon-button {
+  background: rgba(62, 42, 96, 0.38);
+  border-color: rgba(255, 255, 255, 0.52);
+}
+
+html.device-ipad .game-layer .icon-button {
+  background: rgba(255, 250, 242, 0.86);
+  border-color: rgba(255, 255, 255, 0.86);
+  color: var(--ink);
+}
+
+html.device-ipad .mascot-bubble {
+  background: rgba(255, 250, 242, 0.97);
+}
+
+html.device-ipad .safety-pill {
+  background: rgba(53, 32, 84, 0.4);
+}
+
+html.device-ipad .landing-kicker {
+  background: rgba(43, 25, 72, 0.44);
+}
+
+html.device-ipad .world-tooltip {
+  background: rgba(55, 37, 88, 0.95);
+}
+
+html.device-ipad .modal-root {
+  background: rgba(53, 35, 82, 0.48);
+}
+
+html.device-ipad .game-result {
+  background: rgba(54, 37, 86, 0.42);
+}
+
+html.device-ipad .toast {
+  background: rgba(255, 250, 242, 0.98);
+}
+
+html.device-ipad #fullscreen-toggle {
+  display: none;
+}
+
+/* Split View / Slide Over (narrow iPad window): the compact 3×2 dock is used.
+   Lift the speech bubble clear of its two rows. */
+html.device-ipad .mascot-bubble {
+  bottom: calc(176px + env(safe-area-inset-bottom));
+}
+
+/* iPadOS Safari ignores user-scalable=no for pinch zoom; keep the game layer
+   fixed to the visual viewport even when the toolbar collapses. */
+html.device-ipad .game-layer {
+  height: 100dvh;
+}
+
+html.device-ipad .result-card,
+html.device-ipad .modal-card {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+
+/* --------------------------------------------------------------------------
+   2. Touch feedback instead of sticky hover
+   -------------------------------------------------------------------------- */
+
+html.device-ipad .brand-button:hover,
+html.device-ipad .star-jar:hover,
+html.device-ipad .hud .icon-button:hover,
+html.device-ipad .round-back:hover,
+html.device-ipad .modal-close:hover,
+html.device-ipad .puzzle-size:hover,
+html.device-ipad .puzzle-btn:hover,
+html.device-ipad .bounce-reset:hover,
+html.device-ipad .seek-slot:hover:not(:disabled),
+html.device-ipad .seek-hint-button:hover,
+html.device-ipad .draw-action:hover,
+html.device-ipad .draw-finish:hover,
+html.device-ipad .draw-tool:hover,
+html.device-ipad .draw-color:hover,
+html.device-ipad .draw-stamp:hover,
+html.device-ipad .build-icon-button:hover,
+html.device-ipad .build-finish-button:hover,
+html.device-ipad .build-item:hover,
+html.device-ipad .rhythm-start:hover,
+html.device-ipad .btn:hover {
+  transform: none;
+}
+
+html.device-ipad .dock-game:hover {
+  background: transparent;
+  border-color: transparent;
+  transform: none;
+}
+
+html.device-ipad .dock-game:hover .dock-icon {
+  transform: none;
+}
+
+html.device-ipad .build-item:hover {
+  background: transparent;
+}
+
+html.device-ipad .build-item.is-active:hover {
+  background: rgba(255, 248, 231, 0.95);
+}
+
+html.device-ipad .seek-slot:hover:not(:disabled) {
+  filter: grayscale(1) brightness(0.72);
+  opacity: 0.72;
+}
+
+html.device-ipad .seek-slot.is-found:hover {
+  filter: none;
+  opacity: 1;
+}
+
+html.device-ipad .seek-friend:hover {
+  filter: drop-shadow(0 7px 9px rgba(5, 12, 20, 0.35));
+}
+
+html.device-ipad .puzzle-tile:hover {
+  filter: none;
+}
+
+html.device-ipad .draw-action:hover,
+html.device-ipad .draw-tool:hover {
+  background: rgba(255, 251, 243, 0.82);
+}
+
+html.device-ipad .draw-tool.is-active:hover {
+  background: #fff7e8;
+}
+
+html.device-ipad .dock-game:active,
+html.device-ipad .hud .icon-button:active,
+html.device-ipad .round-back:active,
+html.device-ipad .star-jar:active,
+html.device-ipad .puzzle-btn:active,
+html.device-ipad .draw-tool:active,
+html.device-ipad .draw-stamp:active,
+html.device-ipad .build-icon-button:active,
+html.device-ipad .seek-hint-button:active {
+  transform: scale(0.95);
+}
+
+html.device-ipad .magic-button:hover {
+  transform: translateY(2px) scale(0.995);
+}
+
+html.device-ipad .magic-button:active {
+  transform: translateY(5px) scale(0.975);
+}
+
+/* --------------------------------------------------------------------------
+   3. iPad layout (all full-size iPads, both orientations)
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 700px) and (min-height: 600px) {
+  /* ---------- Landing ---------- */
+
+  html.device-ipad .landing {
+    padding-top: calc(24px + env(safe-area-inset-top));
+    padding-right: calc(clamp(24px, 5vw, 68px) + env(safe-area-inset-right));
+    padding-bottom: calc(22px + env(safe-area-inset-bottom));
+    padding-left: calc(clamp(24px, 5vw, 68px) + env(safe-area-inset-left));
+  }
+
+  html.device-ipad .landing-sound {
+    display: grid;
+    width: 48px;
+    height: 48px;
+  }
+
+  html.device-ipad .landing-sound .icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  html.device-ipad .safety-pill {
+    padding: 11px 17px;
+    font-size: 13px;
+  }
+
+  html.device-ipad .brand-copy strong {
+    font-size: 24px;
+  }
+
+  html.device-ipad .brand-copy small {
+    font-size: 8.5px;
+  }
+
+  html.device-ipad .magic-button {
+    min-height: 66px;
+    padding: 16px 30px 16px 22px;
+    font-size: 19px;
+  }
+
+  html.device-ipad .magic-button-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 17px;
+  }
+
+  html.device-ipad .landing-meta {
+    font-size: 13px;
+    gap: 14px;
+  }
+
+  html.device-ipad .landing-meta b {
+    font-size: 15px;
+  }
+
+  html.device-ipad .landing-hint {
+    font-size: 12px;
+  }
+
+  /* ---------- HUD & hub ---------- */
+
+  html.device-ipad .hud {
+    padding-top: calc(14px + env(safe-area-inset-top));
+    padding-right: calc(clamp(18px, 3vw, 34px) + env(safe-area-inset-right));
+    padding-bottom: 8px;
+    padding-left: calc(clamp(18px, 3vw, 34px) + env(safe-area-inset-left));
+    gap: 12px;
+  }
+
+  html.device-ipad .hud-left,
+  html.device-ipad .hud-right {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  html.device-ipad .star-jar {
+    gap: 10px;
+    min-height: 56px;
+    padding: 7px 17px 7px 7px;
+  }
+
+  html.device-ipad .star-jar-icon {
+    width: 42px;
+    height: 42px;
+    font-size: 21px;
+  }
+
+  html.device-ipad .star-jar-copy small {
+    font-size: 10px;
+  }
+
+  html.device-ipad .star-jar-copy strong {
+    font-size: 19px;
+  }
+
+  html.device-ipad .star-jar-copy strong i {
+    font-size: 11px;
+  }
+
+  html.device-ipad .hud .icon-button {
+    width: 48px;
+    height: 48px;
+  }
+
+  html.device-ipad .hud .icon-button .icon {
+    width: 23px;
+    height: 23px;
+  }
+
+  html.device-ipad .brand-button {
+    min-height: 54px;
+    padding: 6px 16px 6px 7px;
+  }
+
+  html.device-ipad .brand-button .brand-flower {
+    width: 40px;
+    height: 40px;
+  }
+
+  html.device-ipad .brand-button .brand-copy {
+    display: flex;
+  }
+
+  html.device-ipad .hub-intro {
+    top: clamp(104px, 12.5vh, 150px);
+    left: calc(clamp(22px, 4vw, 52px) + env(safe-area-inset-left));
+    max-width: 48vw;
+  }
+
+  html.device-ipad .hub-intro-kicker {
+    margin-bottom: 8px;
+    font-size: 12px;
+  }
+
+  html.device-ipad .hub-intro h2 {
+    font-size: clamp(36px, 4.6vw, 56px);
+  }
+
+  html.device-ipad .hub-intro p {
+    font-size: 13px;
+    margin-top: 10px;
+  }
+
+  html.device-ipad .hub-footer {
+    display: none;
+  }
+
+  /* One row of six large game huts on every iPad, in both orientations. */
+  html.device-ipad .game-dock {
+    bottom: max(10px, env(safe-area-inset-bottom));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 6px;
+    width: min(980px, calc(100vw - 36px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+    padding: 8px;
+    border-radius: 28px;
+    animation: none;
+    opacity: 1;
+  }
+
+  html.device-ipad .dock-game {
+    min-height: 86px;
+    gap: 5px;
+    padding: 8px 4px 7px;
+    border-radius: 20px;
+  }
+
+  html.device-ipad .dock-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 15px;
+  }
+
+  html.device-ipad .dock-icon .icon {
+    width: 25px;
+    height: 25px;
+  }
+
+  html.device-ipad .dock-name {
+    font-size: 13px;
+    letter-spacing: 0.01em;
+  }
+
+  html.device-ipad .dock-stars {
+    top: 3px;
+    right: 8px;
+    font-size: 9px;
+  }
+
+  html.device-ipad .mascot-bubble {
+    left: calc(clamp(18px, 3.6vw, 48px) + env(safe-area-inset-left));
+    bottom: calc(10px + var(--ipad-dock-h) + 18px + env(safe-area-inset-bottom));
+    max-width: 330px;
+    gap: 11px;
+    padding: 13px 15px 13px 12px;
+    border-radius: 22px 22px 22px 6px;
+    animation: none;
+    opacity: 1;
+  }
+
+  html.device-ipad .mascot-bubble.is-hidden {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+
+  html.device-ipad .bubble-avatar {
+    width: 38px;
+    height: 38px;
+    font-size: 17px;
+  }
+
+  html.device-ipad .bubble-copy b {
+    font-size: 11px;
+  }
+
+  html.device-ipad .bubble-copy span {
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  html.device-ipad .bubble-close {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 44px;
+    height: 44px;
+    margin: -6px -6px 0 0;
+    font-size: 22px;
+  }
+
+  /* ---------- Shared game shell ---------- */
+
+  html.device-ipad .game-header {
+    gap: 14px;
+    width: calc(100% - 40px - env(safe-area-inset-left) - env(safe-area-inset-right));
+    padding-top: calc(12px + env(safe-area-inset-top));
+    padding-bottom: 10px;
+  }
+
+  html.device-ipad .round-back {
+    width: 48px;
+    height: 48px;
+  }
+
+  html.device-ipad .round-back .icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  html.device-ipad .game-kicker {
+    font-size: 10px;
+  }
+
+  html.device-ipad .game-heading h2 {
+    font-size: clamp(24px, 2.7vw, 32px);
+  }
+
+  html.device-ipad .game-header-tools {
+    gap: 8px;
+  }
+
+  html.device-ipad .game-layer .icon-button {
+    width: 48px;
+    height: 48px;
+  }
+
+  html.device-ipad .game-layer .icon-button .icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  html.device-ipad .game-stage {
+    width: calc(100% - 32px - env(safe-area-inset-left) - env(safe-area-inset-right));
+    margin-bottom: calc(12px + env(safe-area-inset-bottom));
+    border-radius: 28px;
+  }
+
+  html.device-ipad .game-result {
+    padding: 20px;
+  }
+
+  html.device-ipad .result-card {
+    width: min(530px, 100%);
+    padding: 34px 30px 26px;
+    border-radius: 32px;
+  }
+
+  html.device-ipad .result-title {
+    font-size: 32px;
+  }
+
+  html.device-ipad .result-message {
+    font-size: 14px;
+  }
+
+  html.device-ipad .result-star {
+    width: 58px;
+    height: 58px;
+  }
+
+  html.device-ipad .result-actions {
+    gap: 12px;
+    margin-top: 22px;
+  }
+
+  html.device-ipad .btn {
+    min-height: 54px;
+    padding: 0 22px;
+    font-size: 15px;
+    border-radius: 17px;
+  }
+
+  html.device-ipad .btn .icon {
+    width: 19px;
+    height: 19px;
+  }
+
+  html.device-ipad .toast-root {
+    top: calc(88px + env(safe-area-inset-top));
+  }
+
+  html.device-ipad .toast {
+    padding: 12px 20px;
+    font-size: 14px;
+  }
+
+  html.device-ipad .modal-root {
+    padding: 24px;
+  }
+
+  html.device-ipad .modal-card {
+    width: min(600px, 100%);
+    max-height: min(740px, calc(100dvh - 48px));
+    padding: 30px 30px 26px;
+    border-radius: 30px;
+  }
+
+  html.device-ipad .modal-close {
+    top: 14px;
+    right: 14px;
+    width: 44px;
+    height: 44px;
+  }
+
+  html.device-ipad .modal-close .icon {
+    width: 19px;
+    height: 19px;
+  }
+
+  html.device-ipad .modal-kicker {
+    font-size: 11px;
+  }
+
+  html.device-ipad .modal-title {
+    font-size: 32px;
+  }
+
+  html.device-ipad .modal-lead {
+    font-size: 14px;
+  }
+
+  html.device-ipad .help-item {
+    gap: 14px;
+    padding: 13px 15px;
+  }
+
+  html.device-ipad .help-item-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 19px;
+  }
+
+  html.device-ipad .help-item-copy b {
+    font-size: 15px;
+  }
+
+  html.device-ipad .help-item-copy span {
+    font-size: 13px;
+  }
+
+  html.device-ipad .safe-note {
+    font-size: 12px;
+  }
+
+  html.device-ipad .star-jar-grid {
+    gap: 10px;
+  }
+
+  html.device-ipad .jar-row {
+    padding: 11px 12px;
+  }
+
+  html.device-ipad .jar-row-copy b {
+    font-size: 13px;
+  }
+
+  html.device-ipad .jar-total b {
+    font-size: 16px;
+  }
+
+  html.device-ipad .jar-total span {
+    font-size: 12px;
+  }
+
+  /* ---------- Rhythm ---------- */
+
+  html.device-ipad .rhythm-top {
+    align-items: center;
+    gap: 14px;
+    padding: 16px 20px 10px;
+  }
+
+  html.device-ipad .rhythm-mission {
+    flex: 1 1 auto;
+    max-width: none;
+    min-width: 0;
+    gap: 3px;
+  }
+
+  html.device-ipad .rhythm-mission-kicker {
+    font-size: 10px;
+  }
+
+  html.device-ipad .rhythm-mission b {
+    font-size: clamp(21px, 2.8vw, 28px);
+  }
+
+  html.device-ipad .rhythm-mission p {
+    display: block;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  html.device-ipad .rhythm-stats {
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  html.device-ipad .rhythm-stat {
+    gap: 6px;
+    min-height: 38px;
+    padding: 8px 12px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  html.device-ipad .rhythm-stat strong {
+    font-size: 18px;
+  }
+
+  html.device-ipad .rhythm-stat-combo {
+    display: flex;
+  }
+
+  html.device-ipad .rhythm-progress {
+    flex-basis: 122px;
+    height: 38px;
+  }
+
+  html.device-ipad .rhythm-progress span {
+    font-size: 10px;
+  }
+
+  html.device-ipad .rhythm-field {
+    margin: 0 14px;
+    border-radius: 22px;
+  }
+
+  html.device-ipad .rhythm-key-guide,
+  html.device-ipad .rhythm-key {
+    display: none;
+  }
+
+  html.device-ipad .rhythm-ready {
+    padding: 22px;
+    background: radial-gradient(ellipse at 50% 45%, rgba(55, 42, 96, 0.3), rgba(30, 22, 57, 0.62));
+  }
+
+  html.device-ipad .rhythm-ready-badge {
+    padding: 8px 16px;
+    font-size: 12px;
+  }
+
+  html.device-ipad .rhythm-ready h3 {
+    margin-top: 14px;
+    font-size: clamp(38px, 5.6vw, 58px);
+  }
+
+  html.device-ipad .rhythm-ready p {
+    margin-top: 10px;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  html.device-ipad .rhythm-start {
+    min-height: 58px;
+    margin-top: 18px;
+    padding: 14px 32px;
+    font-size: 18px;
+  }
+
+  html.device-ipad .rhythm-pads {
+    gap: 12px;
+    padding: 12px 16px 16px;
+  }
+
+  html.device-ipad .rhythm-pad {
+    min-height: 84px;
+    gap: 4px;
+    padding: 8px;
+    border-radius: 20px;
+  }
+
+  html.device-ipad .rhythm-pad-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  html.device-ipad .rhythm-pad-icon .icon {
+    width: 25px;
+    height: 25px;
+  }
+
+  html.device-ipad .rhythm-pad-name {
+    font-size: 13px;
+  }
+
+  /* ---------- Puzzle ---------- */
+
+  html.device-ipad .puzzle-game {
+    padding: 14px 18px 16px;
+  }
+
+  html.device-ipad .puzzle-top {
+    align-items: center;
+    gap: 12px;
+  }
+
+  html.device-ipad .puzzle-heading {
+    max-width: none;
+    min-width: 0;
+  }
+
+  html.device-ipad .puzzle-kicker {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+  }
+
+  html.device-ipad .puzzle-heading h3 {
+    font-size: clamp(22px, 2.8vw, 30px);
+    line-height: 1.12;
+  }
+
+  html.device-ipad .puzzle-heading p {
+    margin-top: 2px;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  html.device-ipad .puzzle-hud {
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  html.device-ipad .puzzle-hud-item {
+    gap: 5px;
+    min-height: 42px;
+    padding: 8px 12px;
+    border-radius: 14px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  html.device-ipad .puzzle-hud-item b {
+    font-size: 17px;
+  }
+
+  html.device-ipad .puzzle-hud-item span {
+    display: inline;
+  }
+
+  html.device-ipad .puzzle-tile {
+    border-radius: 12px;
+  }
+
+  html.device-ipad .puzzle-tile.is-selected {
+    transform: scale(0.94);
+  }
+
+  html.device-ipad .puzzle-solved-badge {
+    padding: 10px 18px;
+    font-size: 15px;
+  }
+
+  html.device-ipad .puzzle-preview-inner {
+    width: min(88vw, 66vh);
+    padding: 10px;
+  }
+
+  html.device-ipad .puzzle-preview-close {
+    top: 16px;
+    right: 16px;
+    width: 48px;
+    height: 48px;
+    font-size: 28px;
+  }
+
+  html.device-ipad .puzzle-preview-inner p {
+    font-size: 13px;
+  }
+
+  /* ---------- Bounce ---------- */
+
+  html.device-ipad .bounce-top {
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px 16px;
+  }
+
+  html.device-ipad .bounce-heading {
+    max-width: 48%;
+    padding: 12px 16px 13px;
+    border-radius: 18px;
+    background: rgba(255, 250, 242, 0.84);
+  }
+
+  html.device-ipad .bounce-kicker {
+    font-size: 10px;
+  }
+
+  html.device-ipad .bounce-heading h3 {
+    font-size: clamp(21px, 2.4vw, 28px);
+  }
+
+  html.device-ipad .bounce-heading p {
+    margin-top: 4px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  html.device-ipad .bounce-hud {
+    gap: 8px;
+  }
+
+  html.device-ipad .bounce-pill {
+    gap: 8px;
+    min-height: 48px;
+    padding: 7px 13px 7px 8px;
+    border-radius: 15px;
+    background: rgba(255, 250, 242, 0.88);
+  }
+
+  html.device-ipad .bounce-icon,
+  html.device-ipad .bounce-drop-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    font-size: 16px;
+  }
+
+  html.device-ipad .bounce-pill small {
+    display: block;
+    font-size: 10px;
+  }
+
+  html.device-ipad .bounce-pill b {
+    font-size: 15px;
+  }
+
+  html.device-ipad .bounce-lives b i {
+    font-size: 12px;
+  }
+
+  html.device-ipad .bounce-reset {
+    width: 48px;
+    height: 48px;
+    border-radius: 15px;
+    background: rgba(255, 250, 242, 0.88);
+    font-size: 23px;
+  }
+
+  html.device-ipad .bounce-coach {
+    gap: 7px;
+    padding: 9px 14px;
+    border-radius: 14px;
+    background: rgba(255, 251, 238, 0.94);
+    font-size: 12px;
+  }
+
+  html.device-ipad .bounce-coach-icon {
+    font-size: 17px;
+  }
+
+  html.device-ipad .bounce-message {
+    padding: 10px 16px;
+    background: rgba(255, 252, 240, 0.94);
+    font-size: 12px;
+  }
+
+  html.device-ipad .bounce-power {
+    width: 220px;
+    padding: 8px 12px;
+    background: rgba(255, 250, 242, 0.82);
+    font-size: 10px;
+  }
+
+  /* ---------- Seek ---------- */
+
+  html.device-ipad .seek-scene {
+    touch-action: none;
+  }
+
+  html.device-ipad .seek-hud {
+    top: 14px;
+    left: 16px;
+    right: 16px;
+    gap: 10px;
+  }
+
+  html.device-ipad .seek-heading {
+    max-width: 52%;
+    padding: 13px 17px 14px;
+    border-radius: 18px;
+    background: rgba(14, 33, 41, 0.68);
+  }
+
+  html.device-ipad .seek-kicker {
+    font-size: 10px;
+  }
+
+  html.device-ipad .seek-heading h3 {
+    font-size: clamp(23px, 2.8vw, 32px);
+  }
+
+  html.device-ipad .seek-heading p {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  html.device-ipad .seek-controls {
+    gap: 7px;
+  }
+
+  html.device-ipad .seek-count {
+    gap: 7px;
+    padding: 7px 13px;
+    background: rgba(14, 33, 41, 0.68);
+  }
+
+  html.device-ipad .seek-count b {
+    font-size: 18px;
+  }
+
+  html.device-ipad .seek-count small {
+    display: inline;
+    font-size: 10px;
+  }
+
+  html.device-ipad .seek-tray {
+    gap: 6px;
+    padding: 6px;
+    border-radius: 16px;
+    background: rgba(14, 33, 41, 0.68);
+  }
+
+  html.device-ipad .seek-slot {
+    width: 46px;
+    height: 46px;
+    padding: 5px;
+    border-radius: 12px;
+  }
+
+  html.device-ipad .seek-slot-check {
+    right: -2px;
+    bottom: -2px;
+    width: 17px;
+    height: 17px;
+    font-size: 9px;
+  }
+
+  html.device-ipad .seek-hint-button {
+    gap: 7px;
+    min-height: 46px;
+    padding: 0 16px;
+    border-radius: 13px;
+    background: rgba(37, 58, 66, 0.82);
+    font-size: 13px;
+  }
+
+  html.device-ipad .seek-hint-button .icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  html.device-ipad .seek-friend {
+    touch-action: manipulation;
+  }
+
+  html.device-ipad .seek-friend::before {
+    content: "";
+    position: absolute;
+    inset: -12px;
+    border-radius: 50%;
+  }
+
+  html.device-ipad .seek-darkness {
+    background: radial-gradient(
+      circle 260px at var(--mx) var(--my),
+      rgba(12, 15, 34, 0) 0%,
+      rgba(12, 15, 34, 0.03) 44%,
+      rgba(12, 15, 34, 0.22) 70%,
+      rgba(12, 15, 34, 0.4) 100%
+    );
+  }
+
+  html.device-ipad .seek-lightbeam {
+    width: 430px;
+    height: 430px;
+    margin: -215px 0 0 -215px;
+  }
+
+  html.device-ipad .seek-message {
+    bottom: 18px;
+    max-width: min(640px, calc(100% - 44px));
+    gap: 9px;
+    padding: 10px 18px;
+    background: rgba(13, 31, 39, 0.76);
+    font-size: 13px;
+  }
+
+  html.device-ipad .seek-bottom {
+    right: 20px;
+    bottom: 62px;
+    font-size: 11px;
+  }
+
+  /* ---------- Draw ---------- */
+
+  html.device-ipad .draw-game {
+    gap: 10px;
+    padding: 12px;
+  }
+
+  html.device-ipad .draw-top {
+    align-items: center;
+    gap: 12px;
+  }
+
+  html.device-ipad .draw-heading {
+    min-width: 0;
+    max-width: 48%;
+  }
+
+  html.device-ipad .draw-kicker {
+    font-size: 10px;
+  }
+
+  html.device-ipad .draw-heading h3 {
+    font-size: clamp(22px, 2.6vw, 30px);
+    line-height: 1.12;
+  }
+
+  html.device-ipad .draw-heading p {
+    display: block;
+    margin-top: 2px;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  html.device-ipad .draw-actions {
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  html.device-ipad .draw-action {
+    width: 48px;
+    min-height: 48px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 14px;
+    background: rgba(255, 251, 243, 0.84);
+  }
+
+  html.device-ipad .draw-action span {
+    display: none;
+  }
+
+  html.device-ipad .draw-action .icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  html.device-ipad .draw-finish {
+    min-height: 48px;
+    padding: 0 18px;
+    border-radius: 14px;
+    font-size: 13px;
+  }
+
+  html.device-ipad .draw-canvas-frame {
+    padding: 8px;
+    border-radius: 22px;
+  }
+
+  html.device-ipad .draw-canvas {
+    border-radius: 15px;
+    -webkit-touch-callout: none;
+  }
+
+  html.device-ipad .draw-tool-indicator {
+    top: 16px;
+    left: 16px;
+    padding: 7px 12px 7px 9px;
+    background: rgba(255, 250, 241, 0.9);
+    font-size: 11px;
+  }
+
+  html.device-ipad .draw-tool-indicator b {
+    font-size: 12px;
+  }
+
+  html.device-ipad .draw-tool-indicator i {
+    font-size: 11px;
+  }
+
+  html.device-ipad .draw-tool-icon {
+    font-size: 15px;
+  }
+
+  html.device-ipad .draw-dock {
+    gap: 10px;
+    padding: 8px 12px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: rgba(255, 250, 242, 0.9);
+  }
+
+  html.device-ipad .draw-dock-section {
+    gap: 4px;
+  }
+
+  html.device-ipad .draw-section-label {
+    font-size: 9px;
+  }
+
+  html.device-ipad .draw-tools {
+    gap: 5px;
+  }
+
+  html.device-ipad .draw-tool {
+    min-width: 48px;
+    height: 54px;
+    padding: 4px;
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.7);
+  }
+
+  html.device-ipad .draw-tool span {
+    font-size: 19px;
+  }
+
+  html.device-ipad .draw-tool small {
+    display: block;
+    font-size: 9px;
+  }
+
+  html.device-ipad .draw-colors {
+    grid-template-columns: repeat(6, 30px);
+    gap: 4px;
+    padding: 2px 0;
+  }
+
+  html.device-ipad .draw-color {
+    width: 30px;
+    height: 30px;
+  }
+
+  html.device-ipad .draw-sizes {
+    height: 46px;
+    gap: 3px;
+    padding: 3px;
+  }
+
+  html.device-ipad .draw-size {
+    width: 36px;
+    height: 38px;
+    border-radius: 10px;
+  }
+
+  html.device-ipad .draw-size i {
+    width: 6px;
+    height: 6px;
+  }
+
+  html.device-ipad .draw-size:nth-child(2) i {
+    width: 10px;
+    height: 10px;
+  }
+
+  html.device-ipad .draw-size:nth-child(3) i {
+    width: 14px;
+    height: 14px;
+  }
+
+  html.device-ipad .draw-stamps {
+    gap: 3px;
+  }
+
+  html.device-ipad .draw-stamp {
+    min-width: 39px;
+    height: 54px;
+    padding: 3px 2px;
+    border-radius: 11px;
+  }
+
+  html.device-ipad .draw-stamp img {
+    width: 30px;
+    height: 30px;
+  }
+
+  html.device-ipad .draw-stamp small {
+    display: block;
+    font-size: 9px;
+  }
+
+  /* ---------- Build ---------- */
+
+  html.device-ipad .build-top {
+    top: 13px;
+    left: 15px;
+    right: 15px;
+    gap: 12px;
+  }
+
+  html.device-ipad .build-heading {
+    max-width: 48%;
+    padding: 12px 16px 13px;
+    border-radius: 18px;
+    background: rgba(255, 250, 241, 0.86);
+  }
+
+  html.device-ipad .build-kicker {
+    font-size: 10px;
+  }
+
+  html.device-ipad .build-heading h3 {
+    font-size: clamp(21px, 2.5vw, 29px);
+  }
+
+  html.device-ipad .build-heading p {
+    margin-top: 4px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  html.device-ipad .build-controls {
+    gap: 8px;
+  }
+
+  html.device-ipad .build-count {
+    min-height: 48px;
+    padding: 8px 13px;
+    border-radius: 14px;
+    background: rgba(255, 250, 241, 0.88);
+  }
+
+  html.device-ipad .build-count b {
+    font-size: 20px;
+  }
+
+  html.device-ipad .build-count span {
+    display: inline;
+    font-size: 11px;
+  }
+
+  html.device-ipad .build-icon-button {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: rgba(255, 250, 241, 0.88);
+  }
+
+  html.device-ipad .build-icon-button .icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  html.device-ipad .build-finish-button {
+    min-height: 48px;
+    padding: 0 18px;
+    border-radius: 14px;
+    font-size: 13px;
+  }
+
+  html.device-ipad .build-dock {
+    bottom: 10px;
+    width: calc(100% - 28px);
+    padding: 8px;
+    border-radius: 22px;
+    background: rgba(255, 250, 241, 0.92);
+  }
+
+  html.device-ipad .build-dock-scroll {
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  html.device-ipad .build-item {
+    min-width: 62px;
+    max-width: none;
+    min-height: 76px;
+    gap: 2px;
+    padding: 5px 4px 6px;
+    border-radius: 14px;
+  }
+
+  html.device-ipad .build-item-preview {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+  }
+
+  html.device-ipad .build-emoji {
+    font-size: 28px;
+  }
+
+  html.device-ipad .build-item small {
+    font-size: 10px;
+  }
+
+  html.device-ipad .build-coach {
+    bottom: 112px;
+    gap: 7px;
+    padding: 9px 14px;
+    background: rgba(255, 250, 241, 0.94);
+    font-size: 12px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. iPad portrait specifics
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 700px) and (min-height: 600px) and (orientation: portrait) {
+  html.device-ipad .landing {
+    padding-right: calc(28px + env(safe-area-inset-right));
+    padding-left: calc(28px + env(safe-area-inset-left));
+    background:
+      linear-gradient(180deg, rgba(45, 25, 72, 0.42) 0%, rgba(48, 26, 77, 0.12) 28%, rgba(47, 26, 74, 0.36) 64%, rgba(44, 24, 69, 0.66) 100%),
+      radial-gradient(ellipse at 50% 58%, rgba(46, 24, 75, 0.3), transparent 68%);
+  }
+
+  html.device-ipad .landing-top {
+    padding: 0 2px;
+  }
+
+  html.device-ipad .landing-main {
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 5vh;
+  }
+
+  html.device-ipad .landing-copy {
+    width: 100%;
+    padding-left: 0;
+    text-align: center;
+  }
+
+  html.device-ipad .landing-title {
+    align-items: center;
+    margin-left: 0;
+    font-size: clamp(92px, 15.5vw, 140px);
+    transform: rotate(-1.5deg);
+  }
+
+  html.device-ipad .title-line-two {
+    margin-top: 0.08em;
+    padding-left: 0;
+    font-size: 0.52em;
+  }
+
+  html.device-ipad .landing-kicker {
+    margin-bottom: 20px;
+    font-size: 12px;
+    gap: 8px;
+    letter-spacing: 0.05em;
+  }
+
+  html.device-ipad .landing-sub {
+    margin-top: 22px;
+    font-size: 18px;
+    line-height: 1.8;
+  }
+
+  html.device-ipad .magic-button {
+    margin-top: 28px;
+  }
+
+  html.device-ipad .landing-meta {
+    justify-content: center;
+    margin-top: 22px;
+  }
+
+  html.device-ipad .landing-bottom {
+    justify-content: center;
+    padding-bottom: 2px;
+  }
+
+  html.device-ipad .landing-characters {
+    display: none;
+  }
+
+  html.device-ipad .orbit-one {
+    top: 19%;
+    right: -12%;
+    width: 90vw;
+  }
+
+  html.device-ipad .orbit-two {
+    top: 28%;
+    right: 3%;
+    width: 60vw;
+  }
+
+  /* Hub */
+  html.device-ipad .hub-intro {
+    top: clamp(108px, 12vh, 160px);
+    max-width: 56vw;
+  }
+
+  html.device-ipad .hub-intro h2 {
+    font-size: clamp(38px, 5.4vw, 52px);
+  }
+
+  html.device-ipad .hub-intro p {
+    display: block;
+  }
+
+  /* Rhythm: the mission copy stays, helper line can go if it wraps too much */
+  html.device-ipad .rhythm-mission p {
+    display: none;
+  }
+
+  html.device-ipad .rhythm-progress {
+    flex-basis: 112px;
+  }
+
+  html.device-ipad .rhythm-pads {
+    padding-bottom: 14px;
+  }
+
+  /* Puzzle: board on top, reference strip + actions below */
+  html.device-ipad .puzzle-main {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 12px;
+    padding-top: 6px;
+    min-height: 0;
+  }
+
+  html.device-ipad .puzzle-board-column {
+    width: 100%;
+    height: auto;
+    flex: 0 1 auto;
+    min-height: 0;
+  }
+
+  html.device-ipad .puzzle-board-wrap {
+    width: min(100%, 56vh, 640px);
+    max-width: 640px;
+    padding: 9px;
+    border-radius: 24px;
+  }
+
+  html.device-ipad .puzzle-tip,
+  html.device-ipad .puzzle-helper {
+    display: none;
+  }
+
+  html.device-ipad .puzzle-side {
+    width: 100%;
+    height: auto;
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  html.device-ipad .puzzle-ref-card {
+    display: flex;
+    align-items: center;
+    width: min(100%, 560px);
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 6px;
+    transform: none;
+    border-radius: 14px;
+    gap: 8px;
+  }
+
+  html.device-ipad .puzzle-ref-head {
+    display: none;
+  }
+
+  html.device-ipad .puzzle-ref-img {
+    width: 100%;
+    max-height: 108px;
+    border-radius: 10px;
+    object-fit: cover;
+    object-position: center 44%;
+  }
+
+  html.device-ipad .puzzle-ref-card::after {
+    content: "画儿原样 · 对照一下";
+    position: absolute;
+    right: 13px;
+    bottom: 10px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(255, 250, 240, 0.9);
+    color: #8a785c;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+
+  html.device-ipad .puzzle-ref-shine {
+    display: none;
+  }
+
+  html.device-ipad .puzzle-actions {
+    flex-direction: row;
+    align-items: stretch;
+    gap: 8px;
+    width: min(100%, 560px);
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  html.device-ipad .puzzle-sizes {
+    display: flex;
+    flex: 0 0 auto;
+    width: auto;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 14px;
+  }
+
+  html.device-ipad .puzzle-size {
+    justify-content: center;
+    min-width: 62px;
+    min-height: 48px;
+    padding: 6px 9px;
+    border-radius: 10px;
+    font-size: 13px;
+  }
+
+  html.device-ipad .puzzle-size small {
+    display: none;
+  }
+
+  html.device-ipad .puzzle-btn {
+    flex: 1;
+    min-height: 50px;
+    padding: 0 10px;
+    border-radius: 14px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  html.device-ipad .puzzle-btn span {
+    font-size: 15px;
+  }
+
+  /* Bounce */
+  html.device-ipad .bounce-heading {
+    max-width: 47%;
+  }
+
+  html.device-ipad .bounce-heading p {
+    display: none;
+  }
+
+  /* Seek */
+  html.device-ipad .seek-heading p {
+    display: none;
+  }
+
+  html.device-ipad .seek-heading h3 {
+    font-size: 24px;
+  }
+
+  /* Build: 5 × 2 dock with generous items; hide helper copy in heading */
+  html.device-ipad .build-heading {
+    max-width: 46%;
+  }
+
+  html.device-ipad .build-heading p {
+    display: none;
+  }
+
+  html.device-ipad .build-icon-button {
+    width: 46px;
+    height: 46px;
+  }
+
+  html.device-ipad .build-finish-button {
+    padding: 0 14px;
+  }
+
+  html.device-ipad .build-dock-scroll {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+    overflow: visible;
+  }
+
+  html.device-ipad .build-item {
+    min-width: 0;
+    min-height: 82px;
+    padding: 5px 2px 6px;
+  }
+
+  html.device-ipad .build-item-preview {
+    width: 48px;
+    height: 48px;
+  }
+
+  html.device-ipad .build-emoji {
+    font-size: 31px;
+  }
+
+  html.device-ipad .build-item small {
+    font-size: 11px;
+  }
+
+  html.device-ipad .build-dock-divider {
+    display: none;
+  }
+
+  html.device-ipad .build-coach {
+    bottom: 196px;
+  }
+
+  /* Draw: balanced 2-row tool dock, everything comfortably tappable */
+  html.device-ipad .draw-heading {
+    max-width: 50%;
+  }
+
+  html.device-ipad .draw-heading p {
+    display: none;
+  }
+
+  html.device-ipad .draw-dock {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: end;
+    gap: 8px 16px;
+    padding: 8px 14px 9px;
+    overflow: visible;
+  }
+
+  html.device-ipad .draw-tools-section {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  html.device-ipad .draw-colors-section {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  html.device-ipad .draw-size-section {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  html.device-ipad .draw-stamps-section {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  html.device-ipad .draw-tool {
+    min-width: 48px;
+    height: 56px;
+  }
+
+  html.device-ipad .draw-colors {
+    grid-template-columns: repeat(12, 38px);
+    gap: 3px;
+    padding: 2px 0;
+  }
+
+  html.device-ipad .draw-color {
+    width: 38px;
+    height: 38px;
+  }
+
+  html.device-ipad .draw-sizes {
+    height: 52px;
+  }
+
+  html.device-ipad .draw-size {
+    width: 42px;
+    height: 44px;
+  }
+
+  html.device-ipad .draw-stamps {
+    gap: 4px;
+  }
+
+  html.device-ipad .draw-stamp {
+    min-width: 43px;
+    height: 56px;
+  }
+
+  html.device-ipad .draw-stamp img {
+    width: 32px;
+    height: 32px;
+  }
+
+  html.device-ipad .draw-stamp small {
+    font-size: 9px;
+  }
+}
+
+/* iPad mini / narrower Stage Manager portrait: keep all 12 colors in one
+   row by tightening only the swatch pitch, so the dock stays two rows. */
+@media (min-width: 700px) and (max-width: 799px) and (min-height: 600px) and (orientation: portrait) {
+  html.device-ipad .draw-dock {
+    column-gap: 12px;
+  }
+
+  html.device-ipad .draw-tools {
+    gap: 4px;
+  }
+
+  html.device-ipad .draw-colors {
+    grid-template-columns: repeat(12, 34px);
+    gap: 2px;
+  }
+
+  html.device-ipad .draw-color {
+    width: 34px;
+    height: 34px;
+  }
+
+  html.device-ipad .draw-stamps {
+    gap: 3px;
+  }
+
+  html.device-ipad .draw-stamp {
+    min-width: 40px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. iPad landscape specifics
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 700px) and (min-height: 600px) and (orientation: landscape) {
+  html.device-ipad .landing-copy {
+    width: min(620px, 55vw);
+  }
+
+  html.device-ipad .landing-title {
+    font-size: clamp(66px, 8.2vw, 112px);
+  }
+
+  html.device-ipad .landing-sub {
+    font-size: 16px;
+  }
+
+  html.device-ipad .hub-intro h2 {
+    font-size: clamp(34px, 4.2vw, 50px);
+  }
+
+  html.device-ipad .rhythm-mission p {
+    display: block;
+  }
+
+  /* Puzzle: board + side controls, with larger touch targets */
+  html.device-ipad .puzzle-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 252px;
+    align-items: center;
+    gap: 22px;
+    padding-top: 2px;
+  }
+
+  html.device-ipad .puzzle-board-column {
+    width: 100%;
+    height: 100%;
+  }
+
+  html.device-ipad .puzzle-board-wrap {
+    width: min(100%, 57vh, 520px);
+    margin: 0 auto;
+    padding: 9px;
+    border-radius: 26px;
+  }
+
+  html.device-ipad .puzzle-tip {
+    font-size: 10px;
+  }
+
+  html.device-ipad .puzzle-side {
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  html.device-ipad .puzzle-ref-card {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 7px;
+    border-radius: 16px;
+  }
+
+  html.device-ipad .puzzle-ref-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 10px;
+  }
+
+  html.device-ipad .puzzle-ref-img {
+    width: 100%;
+    max-height: 170px;
+    border-radius: 11px;
+    object-fit: cover;
+  }
+
+  html.device-ipad .puzzle-actions {
+    flex-direction: column;
+    gap: 7px;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+
+  html.device-ipad .puzzle-sizes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+    padding: 4px;
+    border-radius: 14px;
+  }
+
+  html.device-ipad .puzzle-size {
+    min-height: 48px;
+    padding: 6px;
+    border-radius: 10px;
+    font-size: 13px;
+  }
+
+  html.device-ipad .puzzle-size small {
+    display: block;
+    font-size: 9px;
+  }
+
+  html.device-ipad .puzzle-btn {
+    flex: 0 0 auto;
+    min-height: 46px;
+    padding: 0 12px;
+    border-radius: 13px;
+    font-size: 12px;
+  }
+
+  html.device-ipad .puzzle-helper {
+    display: block;
+    margin-top: auto;
+    padding: 8px 10px;
+    font-size: 10px;
+  }
+
+  /* Bounce */
+  html.device-ipad .bounce-heading {
+    max-width: 42%;
+  }
+
+  /* Seek */
+  html.device-ipad .seek-heading {
+    max-width: 360px;
+  }
+
+  /* Draw: single-row dock with larger tools */
+  html.device-ipad .draw-action {
+    width: auto;
+    padding: 0 14px;
+    gap: 6px;
+  }
+
+  html.device-ipad .draw-action span {
+    display: inline;
+    font-size: 12px;
+  }
+
+  html.device-ipad .draw-tool {
+    min-width: 48px;
+    height: 52px;
+  }
+
+  html.device-ipad .draw-colors {
+    grid-template-columns: repeat(6, 34px);
+    gap: 4px;
+  }
+
+  html.device-ipad .draw-color {
+    width: 34px;
+    height: 34px;
+  }
+
+  html.device-ipad .draw-sizes {
+    height: 48px;
+  }
+
+  html.device-ipad .draw-size {
+    width: 38px;
+    height: 42px;
+  }
+
+  html.device-ipad .draw-stamp {
+    min-width: 39px;
+    height: 52px;
+  }
+
+  /* Build: single row of items, still large enough for fingers */
+  html.device-ipad .build-dock-scroll {
+    display: flex;
+    overflow-x: auto;
+  }
+
+  html.device-ipad .build-item {
+    flex: 1 1 0;
+    min-width: 66px;
+    min-height: 74px;
+  }
+
+  html.device-ipad .build-item-preview {
+    width: 42px;
+    height: 42px;
+  }
+
+  html.device-ipad .build-emoji {
+    font-size: 27px;
+  }
+
+  html.device-ipad .build-item small {
+    font-size: 10px;
+  }
+
+  html.device-ipad .build-dock-divider {
+    display: block;
+  }
+
+  html.device-ipad .build-coach {
+    bottom: 108px;
+  }
+}
+
+/* Short landscape iPads with browser chrome (e.g. 1024×600 Stage Manager) */
+@media (min-width: 700px) and (max-height: 660px) and (orientation: landscape) {
+  html.device-ipad .landing-main {
+    padding-top: 4px;
+  }
+
+  html.device-ipad .landing-title {
+    font-size: clamp(56px, 7.2vw, 84px);
+  }
+
+  html.device-ipad .landing-sub {
+    margin-top: 12px;
+    font-size: 14px;
+  }
+
+  html.device-ipad .magic-button {
+    margin-top: 16px;
+    min-height: 56px;
+    padding: 12px 24px 12px 18px;
+    font-size: 17px;
+  }
+
+  html.device-ipad .landing-meta {
+    margin-top: 14px;
+  }
+
+  html.device-ipad .hub-intro p {
+    display: none;
+  }
+
+  html.device-ipad .rhythm-pad {
+    min-height: 68px;
+  }
+
+  html.device-ipad .rhythm-top {
+    padding-top: 10px;
+  }
+
+  html.device-ipad .puzzle-heading p,
+  html.device-ipad .puzzle-helper,
+  html.device-ipad .build-heading p,
+  html.device-ipad .seek-heading p {
+    display: none;
+  }
+
+  html.device-ipad .puzzle-ref-img {
+    max-height: 128px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.device-ipad .puzzle-tile.is-selected {
+    animation: none;
+  }
+}

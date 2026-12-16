@@ -1,0 +1,32 @@
+{
+  "name": "lililand-dream-garden",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "莉莉兰的梦幻乐园 - 为小朋友打造的互动游戏世界",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "test:functional": "node tests/functional.mjs",
+    "test:stability": "node tests/stability.mjs",
+    "test:responsive": "node tests/responsive.mjs",
+    "test:resize": "node tests/resize.mjs",
+    "test:resilience": "node tests/resilience.mjs",
+    "test:ipad": "node tests/ipad.mjs",
+    "test:hardening": "node tests/hardening.mjs",
+    "test:voice": "node tests/voice.mjs",
+    "test:pwa": "node tests/pwa.mjs",
+    "voice:generate": "node scripts/generate-voice.mjs",
+    "test:perf": "node tests/perf-hub.mjs && node tests/perf-games.mjs",
+    "test:adaptive-quality": "node tests/adaptive-quality.mjs",
+    "test:all": "node tests/functional.mjs && node tests/stability.mjs && node tests/responsive.mjs && node tests/resize.mjs && node tests/resilience.mjs && node tests/ipad.mjs && node tests/hardening.mjs && node tests/voice.mjs"
+  },
+  "dependencies": {
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.55.0",
+    "vite": "^7.1.5"
+  }
+}
